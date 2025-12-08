@@ -14,7 +14,15 @@
         text-align: center;
         padding: 10px;
         box-shadow: 10px 10px 2px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
         position: relative;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 10px 15px 5px;
       }
 
       .cards {
