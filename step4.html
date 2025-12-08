@@ -17,18 +17,64 @@
         transition:
           transform 0.2s,
           box-shadow 0.2s;
+        position: relative;
       }
 
       .card:hover {
         transform: translateY(-5px);
         box-shadow: 10px 15px 5px;
       }
+
       .cards {
         display: flex;
         justify-content: center;
         column-gap: 20px;
         gap: 20px;
         flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: white;
+        border: none;
+        border-radius: 50%;
+        color: red;
+        cursor: pointer;
+        padding: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s;
+      }
+
+      button:hover {
+        transform: scale(1.2);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.4);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      button.pulse {
+        animation: pulse 0.3s ease;
+      }
+
+      #leader,
+      #winner {
+        text-transform: capitalize;
+      }
+
+      #time {
+        font-size: 28px;
       }
     </style>
   </head>
@@ -37,49 +83,145 @@
     <div>倒计时：<span id="time"></span></div>
     <div>最受欢迎奖的获得者是：<span id="winner">???</span></div>
     <div>目前领先的是：<span id="leader">???</span></div>
-    <hr />
+
     <div class="cards">
       <div class="card">
         <img src="images/judy.png" width="200" />
         <h3>朱迪</h3>
         <p>勇敢正义的兔子警官</p>
         <p>票数：<span id="judy">0</span></p>
-        <button onclick="vote('judy')">投我一票</button>
+        <button onclick="vote('judy')">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            width="24"
+            height="24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+            />
+          </svg>
+        </button>
       </div>
       <div class="card">
         <img src="images/nick.png" width="200" />
         <h3>尼克</h3>
         <p>看似懒散的狐狸警官</p>
         <p>票数：<span id="nick">0</span></p>
-        <button onclick="vote('nick')">投我一票</button>
+        <button onclick="vote('nick')">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            width="24"
+            height="24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+            />
+          </svg>
+        </button>
       </div>
       <div class="card">
         <img src="images/flash.png" width="200" />
         <h3>闪电</h3>
         <p>树懒界最快的办事员</p>
         <p>票数：<span id="flash">0</span></p>
-        <button onclick="vote('flash')">投我一票</button>
+        <button onclick="vote('flash')">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            width="24"
+            height="24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+            />
+          </svg>
+        </button>
       </div>
       <div class="card">
         <img src="images/gary.png" width="200" />
         <h3>盖瑞</h3>
         <p>可可爱爱的小咝咝</p>
         <p>票数：<span id="gary">0</span></p>
-        <button onclick="vote('gary')">投我一票</button>
+        <button onclick="vote('gary')">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            width="24"
+            height="24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+            />
+          </svg>
+        </button>
       </div>
       <div class="card">
         <img src="images/nibbles.png" width="200" />
         <h3>狸宝</h3>
         <p>可爱又话多的河狸</p>
         <p>票数：<span id="nibbles">0</span></p>
-        <button onclick="vote('nibbles')">投我一票</button>
+        <button onclick="vote('nibbles')">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            width="24"
+            height="24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+            />
+          </svg>
+        </button>
       </div>
       <div class="card">
         <img src="images/pawbert.png" width="200" />
         <h3>宝伯特</h3>
         <p>冷酷无情又狡诈的猞猁</p>
         <p>票数：<span id="pawbert">0</span></p>
-        <button onclick="vote('pawbert')">投我一票</button>
+        <button onclick="vote('pawbert')">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            width="24"
+            height="24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
+            />
+          </svg>
+        </button>
       </div>
     </div>
     <script>
@@ -92,9 +234,16 @@
         pawbert: 0,
       };
 
+      const heartFull = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red" width="24" height="24"><path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z" /></svg>`;
+
       function vote(name) {
         votes[name] = votes[name] + 1;
         document.getElementById(name).textContent = votes[name];
+        const btn = event.currentTarget;
+        btn.innerHTML = heartFull;
+        btn.classList.remove("pulse");
+        void btn.offsetWidth;
+        btn.classList.add("pulse");
       }
     </script>
   </body>
