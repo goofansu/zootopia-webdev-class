@@ -14,8 +14,15 @@
         text-align: center;
         padding: 10px;
         box-shadow: 10px 10px 2px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
       }
 
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 10px 15px 5px;
+      }
       .cards {
         display: flex;
         justify-content: center;
@@ -26,7 +33,7 @@
     </style>
   </head>
   <body>
-    <h1>疯狂动物城投票</h1>
+    <h1>疯狂动物城投票站</h1>
     <div>倒计时：<span id="time"></span></div>
     <div>最受欢迎奖的获得者是：<span id="winner">???</span></div>
     <div>目前领先的是：<span id="leader">???</span></div>

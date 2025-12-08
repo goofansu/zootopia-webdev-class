@@ -1,0 +1,102 @@
+<html>
+  <head>
+    <style>
+      body {
+        background-color: skyblue;
+        text-align: center;
+      }
+
+      .box {
+        border: 2px solid violet;
+        padding: 10px;
+        background-color: pink;
+        box-shadow: 5px 10px 10px;
+        border-radius: 20px;
+        text-align: center;
+      }
+
+      .boxes {
+        margin-top: 20px;
+        display: flex;
+        column-gap: 20px;
+        justify-content: center;
+      }
+
+      img {
+        width: 150px;
+      }
+
+      button {
+        border-radius: 20px;
+        background-color: green;
+        color: white;
+      }
+
+      button:hover {
+      }
+    </style>
+  </head>
+  <body onload="countdown()">
+    <h1>疯狂动物城投票站</h1>
+    <div>倒计时：<span id="time"></span></div>
+    <div>最受欢迎奖的获得者是：<span id="winner">???</span></div>
+    <div>目前领先的是：<span id="leader">???</span></div>
+
+    <div class="boxes">
+      <div class="box">
+        <img src="images/judy.png" />
+        <h3>朱迪</h3>
+        <p>勇敢正义的兔子警官</p>
+        <p>票数：<span id="judy">0</span></p>
+        <button onclick="vote()">投我一票</button>
+      </div>
+
+      <div class="box">
+        <img src="images/nick.png" />
+        <h3>尼克</h3>
+        <p>看似懒散的狐狸警官</p>
+        <p>票数：<span id="nick">0</span></p>
+        <button onclick="vote()">投我一票</button>
+      </div>
+
+      <div class="box">
+        <img src="images/flash.png" />
+        <h3>闪电</h3>
+        <p>慢吞吞的伙伴</p>
+        <p>票数：<span id="nick">0</span></p>
+        <button onclick="vote()">投我一票</button>
+      </div>
+    </div>
+
+    <script>
+      let votes = 0;
+      let open = true;
+      let end = new Date().getTime() + 20 * 60 * 1000;
+
+      function vote() {
+        votes = votes + 1;
+        document.getElementById("judy").textContent = votes;
+      }
+
+      function countdown() {
+        let now = new Date();
+        seconds = Math.floor((end - now) / 1000);
+
+        if (seconds <= 0) {
+          open = false;
+          display_winner();
+          document.getElementById("time").textContent = "已结束";
+        } else {
+          minutes = Math.floor(seconds / 60) % 60;
+          hours = Math.floor(seconds / 3600);
+          seconds = seconds % 60;
+          document.getElementById("time").textContent =
+            hours + ":" + minutes + ":" + seconds;
+          setTimeout(function () {
+            countdown();
+          }, 1000);
+        }
+      }
+    </script>
+  </body>
+</html>

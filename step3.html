@@ -14,6 +14,14 @@
         text-align: center;
         padding: 10px;
         box-shadow: 10px 10px 2px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 10px 15px 5px;
       }
 
       .cards {
@@ -26,7 +34,7 @@
     </style>
   </head>
   <body>
-    <h1>疯狂动物城投票</h1>
+    <h1>疯狂动物城投票站</h1>
     <div class="cards">
       <div class="card">
         <img src="images/judy.png" width="200" />
