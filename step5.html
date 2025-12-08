@@ -84,9 +84,6 @@
       </div>
     </div>
     <script>
-      let open = true;
-      let end = new Date().getTime() + 1 * 60 * 1000;
-
       let votes = {
         judy: 0,
         nick: 0,
@@ -97,34 +94,9 @@
       };
 
       function vote(name) {
-        if (!open) {
-          alert("投票已结束，下次早点来哟！");
-          return;
-        }
-
         votes[name] = votes[name] + 1;
         document.getElementById(name).textContent = votes[name];
         display_leader();
-      }
-
-      function countdown() {
-        let now = new Date();
-        seconds = Math.floor((end - now) / 1000);
-
-        if (seconds <= 0) {
-          open = false;
-          display_winner();
-          document.getElementById("time").textContent = "已结束";
-        } else {
-          minutes = Math.floor(seconds / 60) % 60;
-          hours = Math.floor(seconds / 3600);
-          seconds = seconds % 60;
-          document.getElementById("time").textContent =
-            hours + ":" + minutes + ":" + seconds;
-          setTimeout(function () {
-            countdown();
-          }, 1000);
-        }
       }
 
       function display_leader() {
@@ -144,25 +116,6 @@
         }
 
         document.getElementById("leader").textContent = leaders.join(", ");
-      }
-
-      function display_winner() {
-        let winners = [];
-        let max_votes = 0;
-
-        for (let name in votes) {
-          if (votes[name] > max_votes) {
-            max_votes = votes[name];
-          }
-        }
-
-        for (let name in votes) {
-          if (votes[name] === max_votes) {
-            winners.push(name);
-          }
-        }
-
-        document.getElementById("winner").textContent = winners.join(", ");
       }
     </script>
   </body>
