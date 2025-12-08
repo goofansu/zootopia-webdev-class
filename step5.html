@@ -1,0 +1,156 @@
+<html>
+  <head>
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .card {
+        background-color: pink;
+        border: 2px solid violet;
+        border-radius: 20px;
+        text-align: center;
+        padding: 10px;
+        box-shadow: 10px 10px 2px;
+      }
+
+      .cards {
+        display: flex;
+        justify-content: center;
+        column-gap: 20px;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body onload="countdown()">
+    <h1>疯狂动物城投票</h1>
+    <div>倒计时：<span id="time"></span></div>
+    <div>最受欢迎奖的获得者是：<span id="winner">???</span></div>
+    <div>目前领先的是：<span id="leader">???</span></div>
+    <hr />
+    <div class="cards">
+      <div class="card">
+        <img src="images/judy.png" width="200" />
+        <h3>朱迪</h3>
+        <p>勇敢正义的兔子警官</p>
+        <p>票数：<span id="judy">0</span></p>
+        <button onclick="vote('judy')">投我一票</button>
+      </div>
+      <div class="card">
+        <img src="images/nick.png" width="200" />
+        <h3>尼克</h3>
+        <p>看似懒散的狐狸警官</p>
+        <p>票数：<span id="nick">0</span></p>
+        <button onclick="vote('nick')">投我一票</button>
+      </div>
+      <div class="card">
+        <img src="images/flash.png" width="200" />
+        <h3>闪电</h3>
+        <p>树懒界最快的办事员</p>
+        <p>票数：<span id="flash">0</span></p>
+        <button onclick="vote('flash')">投我一票</button>
+      </div>
+      <div class="card">
+        <img src="images/gary.png" width="200" />
+        <h3>盖瑞</h3>
+        <p>可可爱爱的小咝咝</p>
+        <p>票数：<span id="gary">0</span></p>
+        <button onclick="vote('gary')">投我一票</button>
+      </div>
+      <div class="card">
+        <img src="images/nibbles.png" width="200" />
+        <h3>狸宝</h3>
+        <p>可爱又话多的河狸</p>
+        <p>票数：<span id="nibbles">0</span></p>
+        <button onclick="vote('nibbles')">投我一票</button>
+      </div>
+      <div class="card">
+        <img src="images/pawbert.png" width="200" />
+        <h3>宝伯特</h3>
+        <p>冷酷无情又狡诈的猞猁</p>
+        <p>票数：<span id="pawbert">0</span></p>
+        <button onclick="vote('pawbert')">投我一票</button>
+      </div>
+    </div>
+    <script>
+      let open = true;
+      let end = new Date().getTime() + 1 * 60 * 1000;
+
+      let votes = {
+        judy: 0,
+        nick: 0,
+        flash: 0,
+        gary: 0,
+        nibbles: 0,
+        pawbert: 0,
+      };
+
+      function vote(name) {
+        votes[name] = votes[name] + 1;
+        document.getElementById(name).textContent = votes[name];
+        display_leader();
+      }
+
+      function countdown() {
+        let now = new Date();
+        seconds = Math.floor((end - now) / 1000);
+
+        if (seconds <= 0) {
+          open = false;
+          display_winner();
+          document.getElementById("time").textContent = "已结束";
+        } else {
+          minutes = Math.floor(seconds / 60) % 60;
+          hours = Math.floor(seconds / 3600);
+          seconds = seconds % 60;
+          document.getElementById("time").textContent =
+            hours + ":" + minutes + ":" + seconds;
+          setTimeout(function () {
+            countdown();
+          }, 1000);
+        }
+      }
+
+      function display_leader() {
+        let leaders = [];
+        let max_votes = 0;
+
+        for (let name in votes) {
+          if (votes[name] > max_votes) {
+            max_votes = votes[name];
+          }
+        }
+
+        for (let name in votes) {
+          if (votes[name] === max_votes) {
+            leaders.push(name);
+          }
+        }
+
+        document.getElementById("leader").textContent = leaders.join(", ");
+      }
+
+      function display_winner() {
+        let winners = [];
+        let max_votes = 0;
+
+        for (let name in votes) {
+          if (votes[name] > max_votes) {
+            max_votes = votes[name];
+          }
+        }
+
+        for (let name in votes) {
+          if (votes[name] === max_votes) {
+            winners.push(name);
+          }
+        }
+
+        document.getElementById("winner").textContent = winners.join(", ");
+      }
+    </script>
+  </body>
+</html>
