@@ -5,6 +5,11 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        background: linear-gradient(to bottom, cyan, orange);
+      }
+
+      h1 {
+        color: green;
       }
 
       .card {
@@ -109,6 +114,17 @@
           transform: translateX(-50%) translateY(-20px);
         }
       }
+
+      .information {
+        background-color: white;
+        padding: 10px 50px;
+        border-radius: 20px;
+      }
+
+      .important {
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
     </style>
 
     <script>
@@ -120,9 +136,6 @@
         nibbles: 0,
         pawbert: 0,
       };
-
-      let open = true;
-      let end = new Date().getTime() + 1 * 60 * 1000;
 
       function changeHeartAndPulse(heart) {
         heart.src = "images/heart-full.svg";
@@ -141,86 +154,23 @@
       }
 
       function vote(name) {
-        if (!open) {
-          alert("投票已结束，下次早点来哟！");
-          return;
-        }
-
         votes[name] = votes[name] + 1;
         document.getElementById(name).textContent = votes[name];
-
         const btn = event.currentTarget;
         const heart = btn.closest(".card").querySelector(".heart");
         changeHeartAndPulse(heart);
         showBumpNotification(btn, name);
-
-        display_leader();
-      }
-
-      function display_leader() {
-        let names = [];
-        let max_votes = 0;
-
-        for (let name in votes) {
-          if (votes[name] > max_votes) {
-            max_votes = votes[name];
-          }
-        }
-
-        for (let name in votes) {
-          if (votes[name] === max_votes) {
-            names.push(name);
-          }
-        }
-
-        document.getElementById("leader").textContent = names.join(", ");
-      }
-
-      function display_winner() {
-        let names = [];
-        let max_votes = 0;
-
-        for (let name in votes) {
-          if (votes[name] > max_votes) {
-            max_votes = votes[name];
-          }
-        }
-
-        for (let name in votes) {
-          if (votes[name] === max_votes) {
-            names.push(name);
-          }
-        }
-
-        document.getElementById("winner").textContent = names.join(", ");
-      }
-
-      function countdown() {
-        let now = new Date();
-        seconds = Math.floor((end - now) / 1000);
-
-        if (seconds <= 0) {
-          open = false;
-          display_winner();
-          document.getElementById("time").textContent = "已结束";
-        } else {
-          minutes = Math.floor(seconds / 60) % 60;
-          hours = Math.floor(seconds / 3600);
-          seconds = seconds % 60;
-          document.getElementById("time").textContent =
-            hours + ":" + minutes + ":" + seconds;
-          setTimeout(function () {
-            countdown();
-          }, 1000);
-        }
       }
     </script>
   </head>
-  <body onload="countdown()">
-    <h1>疯狂动物城投票站</h1>
-    <div>倒计时：<span id="time"></span></div>
-    <div>最受欢迎奖的获得者是：<span id="winner">???</span></div>
-    <div>目前领先的是：<span id="leader">???</span></div>
+  <body>
+    <h1>🦊 疯狂动物城投票站 🐰</h1>
+
+    <div class="information">
+      <p>⏱️ 倒计时：<span class="important">00:00:00</span></p>
+      <p>🏆 最受欢迎奖的获得者是：<span class="important">???</span></p>
+      <p>📊 目前领先的是：<span class="important">???</span></p>
+    </div>
 
     <div class="cards">
       <div class="card">
